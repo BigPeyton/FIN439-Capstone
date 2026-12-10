@@ -30,3 +30,19 @@ Halving the RKLB weight from 1.00% to 0.50% cut the modeled loss from $98,437 to
 
 I’d still defer under my proposed $7,500 single-position loss limit. Saved and verified changed-case.json.
 
+## Purdue filing check and challenge
+
+On December 9, 2026, OpenAI Codex ran the app’s exact prompt in Peyton’s signed-in Purdue GenAI Studio chat with `gemma4:26b-a4b`. The manual route was used because the app had no Purdue API key configured. Codex pasted the complete reply into the app and saved its validation result. The [run record](../outputs/filing-check.json) includes the exact prompt, raw reply, model, timestamp, sources and checked answer.
+
+The question was whether the filings support recovering 40% of inventory carrying value in a 2029 orderly exit. Purdue returned `unestablished`. The app matched the quotation to the 2025 10-K inventory policy. That policy explains how Rocket Lab measures inventory for its accounts. The June 2026 10-Q reports $266.931 million of inventory at June 30 and $158.407 million at December 31, 2025. Neither passage gives sale proceeds or a recovery percentage. [2025 Form 10-K, page F-11](https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm) · [June 2026 Form 10-Q, Note 7](https://www.sec.gov/Archives/edgar/data/1819994/000181999426000062/rklb-20260630.htm)
+
+**Challenge.** Purdue’s first question allowed an internal liquidation plan as possible evidence. Codex asked the model this follow-up in the same chat.
+
+> Your verdict is reasonable, but would the mere existence of an internal liquidation plan substantiate 40% cash recovery? Challenge the evidence standard in your last question. In at most three sentences, say what independent evidence would test that percentage, specify the numerator and denominator, and explain whether either excerpt supplies it.
+
+**Purdue’s reply**
+
+> To test the 40% recovery, one would require independent market appraisals or historical liquidation reports comparing actual cash proceeds (numerator) against the net realizable value or carrying cost (denominator) of the specific inventory assets. An internal plan only provides intent, not realized value, and does not account for the market volatility or buyer availability required for an "orderly" exit. Neither K25 nor Q26 supplies this data, as they only define measurement methodology and historical cost balances.
+
+**Correction and decision use.** The model offered two possible denominators. The capstone applies 40% to the projected inventory carrying amount at exit, so the comparison must use the carrying amount of the same inventory covered by a sale or appraisal. Compare documented proceeds, allowing for selling costs once, with that carrying amount. A plan alone supplies no observed price. Until an independent appraisal, credible bid or comparable completed sale supports that ratio, 40% remains an analyst assumption in the downside scenario. The source check supplies no basis to upgrade the system for decision use. [Exit model](../issuer/src/downside_exit.py) · [Recovery assumptions](../issuer/data/downside_exit_assumptions.json)
+
