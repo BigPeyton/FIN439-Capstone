@@ -23,3 +23,10 @@ Expected loss: I’d expect the modeled loss to fall from $98,437 to about $49,2
 Expected recommendation: I’d expect the app to stop recommending deferral of the paper position because the loss would fall below its $75,000 budget. I’d still defer under my own $7,500 limit.
 
 Peyton supplied the prediction above. At Peyton’s request, OpenAI Codex transcribed it verbatim, added the recording time, and committed it to GitHub.
+
+## Changed-input result
+
+Halving the RKLB weight from 1.00% to 0.50% cut the modeled loss from $98,437 to $49,219, matching my prediction to the nearest dollar. The closure cost stayed at $100 million. With the loss now below the $75,000 research budget, the app changed its recommendation from defer to advance the position to paper research, subject to a full portfolio risk review.
+
+I’d still defer under my proposed $7,500 single-position loss limit. Saved and verified changed-case.json.
+
