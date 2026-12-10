@@ -8,7 +8,7 @@ Peyton explained the decision in the baseline review.
 
 > I’d accept a loss of up to $7,500 on the Rocket Lab paper position because students count on the fund’s $75,000 quarterly payout, and I’d risk at most a tenth of that amount on one company. The proposed position’s modeled loss of $98,437 exceeds an entire quarter’s scholarships, so I’d pass at its current size.
 
-The saved run uses the original $75,000 budget. The $7,500 figure records Peyton’s proposed single-company loss limit. The separate AI-closed changed-input test is pending.
+The saved run uses the original $75,000 budget. The $7,500 figure records Peyton’s proposed single-company loss limit. The prediction, changed input and observed result are recorded below.
 
 OpenAI Codex helped integrate the prior models, check the baseline, and record this discussion. Peyton reviewed the displayed results and supplied the quoted decision.
 
@@ -24,11 +24,15 @@ Expected recommendation: I’d expect the app to stop recommending deferral of t
 
 Peyton supplied the prediction above. At Peyton’s request, OpenAI Codex transcribed it verbatim, added the recording time, and committed it to GitHub.
 
+[Prediction committed before the run, `df81300`](https://github.com/BigPeyton/FIN439-Capstone/commit/df81300c328a761488bf803d0cba0503a61d75e0)
+
 ## Changed-input result
 
 Halving the RKLB weight from 1.00% to 0.50% cut the modeled loss from $98,437 to $49,219, matching my prediction to the nearest dollar. The closure cost stayed at $100 million. With the loss now below the $75,000 research budget, the app changed its recommendation from defer to advance the position to paper research, subject to a full portfolio risk review.
 
 I’d still defer under my proposed $7,500 single-position loss limit. Saved and verified changed-case.json.
+
+Peyton supplied the result above. Codex transcribed it into the repository and reconciled both displayed losses to the saved outputs. [Result commit `ffabd06`](https://github.com/BigPeyton/FIN439-Capstone/commit/ffabd06f1a4d25253410477ef91191de6904aa11) · [Changed output commit `1e1f2e1`](https://github.com/BigPeyton/FIN439-Capstone/commit/1e1f2e1cb969d7cc60ce446f8be10b40d722ba0b)
 
 ## Purdue filing check and challenge
 
@@ -78,4 +82,18 @@ Peyton supplied the following priorities and reconsideration tests. All position
 For the $50,000 position, the maximum decline under Peyton’s limit is 15% ($7,500 ÷ $50,000). The required recovery is therefore $61.96 × 0.85 = $52.666 per share. At $52.66 the loss would be $7,504.84. At $52.67 it would be $7,496.77. This threshold specifies what new recovery evidence would have to support. [Saved 0.50% run](../outputs/changed-case.json)
 
 The 0.50% run lost $49,218.68. Its paper-research recommendation uses the app’s $75,000 budget. Under Peyton’s proposed $7,500 limit, that size remains deferred. Reconsidering the limit requires both committee approval and a portfolio-wide test of quarterly scholarship payments.
+
+## Cross-component date test
+
+The portfolio calculation divides the issuer’s discounted exit value by the reference price to estimate the direct holding’s loss. Both per-share amounts must refer to September 10, 2026. In a temporary copy of the issuer data, the integration test changed only the stored price date to September 11. The valuation cutoff and price-source date still said September 10. As expected, `compare_position` raised a date-mismatch error before returning a portfolio recommendation. With the original inputs, the baseline reconciliation passed. Codex reran both tests with `python -m unittest discover -s tests -v` and both passed. [Date check and loss calculation](../capstone.py) · [Test cases](../tests/test_capstone.py)
+
+## Committee evidence and reversal conditions
+
+Peyton owns the recommendation and the interpretation of these checks. The committee owns mandate approval and the loss policy. The portfolio snapshot is September 30, 2026. Dollar losses below are direct-position stress losses with other holdings flat.
+
+| Committee claim | Evidence, convention and test result | Evidence that would change the decision |
+| --- | --- | --- |
+| Advance only 0.07% to paper research under the proposed $7,500 limit. | The September 10 exit value of $0.9682 per share versus the $61.96 close implies a 98.44% decline. Applied to $7,000, the saved run loses $6,890.61. [Issuer inputs](../issuer/data/reported_financials.json) · [Run](../outputs/smaller-position.json) | Recheck the dollar exposure if the fund or weight changes. Defer if the rerun exceeds the limit. |
+| Defer the 0.50% and 1.00% positions. | On the $10 million fund the positions are $50,000 and $100,000. Displayed losses were $49,219 and $98,437. A reviewer reproduced both using the README. [0.50% run](../outputs/changed-case.json) · [1.00% run](../outputs/baseline.json) | Reconsider 0.50% if verified asset-sale values, closure costs and payment priorities support at least $52.67 per share. The two excerpts reviewed provide no sale price supporting 40% inventory recovery. [Filing check](../outputs/filing-check.json) |
+| Keep live direct RKLB at 0% and defer live system approval. | The $75,000 default is one quarterly payout. The $7,500 proposal is one-tenth of that payout. The model holds other assets flat, so the position test cannot establish the fund’s cash on each payment date. [Decision memo](decision-memo.md) · [Scope of the calculation](../capstone.py) | Review current inputs and mandate eligibility, then demonstrate sufficient cash at every payout under joint losses, trading costs and liquidity constraints. Revisiting the limit for the 0.50% case also requires committee approval of a budget covering $49,219. |
 
