@@ -1,0 +1,33 @@
+{
+  "valuation_date": "2026-09-10",
+  "reference_price_date": "2026-09-10",
+  "fund_boundary": "2026-09-30",
+  "reference_price_usd": 61.96,
+  "exit_year": 2029,
+  "closure_cost_usd_millions": 100.0,
+  "exit_value_usd_per_share": 0.9682176220682587,
+  "scenario_change": -0.9843735051312418,
+  "fund_usd": 10000000,
+  "quarterly_payout_usd": 75000,
+  "baseline_weights": {
+    "SGOV": 0.75,
+    "SCHR": 0.0,
+    "VTC": 0.0,
+    "ACWI": 0.25
+  },
+  "baseline_annual_net_return": 0.05571629171964588,
+  "baseline_annual_volatility": 0.03809658169910532,
+  "paper_weights": {
+    "SGOV": 0.75,
+    "SCHR": 0.0,
+    "VTC": 0.0,
+    "ACWI": 0.2493,
+    "RKLB": 0.0007000000000000001
+  },
+  "direct_position_usd": 7000.000000000001,
+  "incremental_loss_usd": 6890.614535918693,
+  "research_budget_usd": 7500,
+  "live_weight": 0.0,
+  "paper_action": "Advance the position to paper research, subject to a full portfolio risk review.",
+  "system_action": "Defer system approval pending independent validation and review of the full mandate."
+}
