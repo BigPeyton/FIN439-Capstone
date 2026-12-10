@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-12-10T03:59:28.430280+00:00",
+  "route": "Purdue chat (manually supplied)",
+  "model": "gemma4:26b-a4b",
+  "prompt": "Review this claim for a scholarship fund: Rocket Lab's filings substantiate receiving 40.0% of inventory carrying value in an orderly exit in 2029. Use only the excerpts below. Distinguish the accounting measurement from cash sale proceeds. Select the most relevant passage. Explain what it establishes and give a specific due-diligence question that could change the committee's reliance on the assumption. Return one JSON object with string fields \"verdict\" (supported or unestablished), \"source\" (K25 or Q26), \"quote\" (one complete excerpt exactly as supplied), \"reason\" (one sentence) and \"question\" (one question).\n\nK25 | 2025 Form 10-K, Inventories accounting policy, F-11\nInventories are recorded at actual acquisition costs and adjusted to the lower of cost or estimated net realizable value.\nQ26 | June 2026 Form 10-Q, Note 7, USD thousands, June 2026 and December 2025 columns\nTotal inventories | $ 266,931 | $ 158,407",
+  "raw_reply": "```json\n{\n  \"verdict\": \"unestablished\",\n  \"source\": \"K25\",\n  \"quote\": \"Inventories are recorded at actual acquisition costs and adjusted to the lower of cost or estimated net realizable value.\",\n  \"reason\": \"The provided excerpts describe standard accounting measurement policies and current inventory balances but contain no projections or data regarding a 2029 orderly exit or a 40.0% recovery rate.\",\n  \"question\": \"Does the company have any documented liquidation plans or historical exit data that support a specific recovery rate of 40.0% of carrying value for an orderly exit in 2029?\"\n}\n```",
+  "sources": {
+    "K25": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm",
+    "Q26": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000062/rklb-20260630.htm"
+  },
+  "checked_reply": {
+    "verdict": "unestablished",
+    "source": "K25",
+    "quote": "Inventories are recorded at actual acquisition costs and adjusted to the lower of cost or estimated net realizable value.",
+    "reason": "The provided excerpts describe standard accounting measurement policies and current inventory balances but contain no projections or data regarding a 2029 orderly exit or a 40.0% recovery rate.",
+    "question": "Does the company have any documented liquidation plans or historical exit data that support a specific recovery rate of 40.0% of carrying value for an orderly exit in 2029?"
+  }
+}
