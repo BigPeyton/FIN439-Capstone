@@ -3,6 +3,7 @@ import json
 import streamlit as st
 
 import capstone
+import filing_check
 
 st.set_page_config(page_title="Scholarship fund | Rocket Lab", layout="wide")
 st.title("Should the scholarship fund add Rocket Lab on paper?")
@@ -56,5 +57,6 @@ with st.expander("Dates, evidence and decision limits", expanded=True):
              'liquidity evidence and full-portfolio testing.')
 st.download_button("Save this run as JSON", json.dumps(result, indent=2, allow_nan=False),
                    file_name="rklb-paper-scenario.json", mime="application/json")
+filing_check.show_check(capstone.downside_exit.assumptions()["recoveries"]["inventory"], result["exit_year"])
 st.caption("OpenAI Codex assisted with integrating the prior models and drafting the interface. "
            "Working draft for Peyton’s review and decision. For education only.")

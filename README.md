@@ -13,6 +13,12 @@ python -m streamlit run app.py
 
 Keep the three sidebar defaults for the first run. The main screen displays the issuer value, the fund loss, the portfolio action, and the system decision. Use **Save this run as JSON** to keep the inputs and results together. You can also [inspect the saved baseline](outputs/baseline.json).
 
+## Check the filing evidence
+
+Open **Filing check for the committee** to review the inventory recovery assumption used in the exit valuation. The app asks Purdue GenAI Studio to interpret two dated filing excerpts and identify evidence the committee should seek. The API call is `request_review` in [filing_check.py](filing_check.py). Set `GENAI_API_KEY` in the environment before launch. The model field defaults to `gpt-oss:120b` and accepts another model available to your account. [Purdue API guide](https://docs.rcac.purdue.edu/services/genai/api/)
+
+If the API is unavailable, copy the app's exact prompt into Purdue Studio, enter the model ID used and paste its full reply into **Manual Purdue Studio run**. Both routes check the citation and verdict. The filing excerpts establish accounting policy and book balances. An independent appraisal or comparable sale would help establish exit proceeds. Use **Save filing-check evidence** to retain the prompt, raw output, source links and validation result.
+
 ## Financial decision
 
 The fictional scholarship fund has $10 million and pays $75,000 quarterly. Project 2 selected 75% SGOV and 25% ACWI for a paper portfolio. This study asks whether to replace one percentage point of ACWI with a $100,000 direct RKLB position. The 1% weight and a $75,000 single-scenario loss budget are provisional research assumptions selected for this first build. The committee has not approved them.
@@ -39,4 +45,4 @@ python capstone.py
 python -m unittest discover -s tests -v
 ```
 
-The first command prints the baseline. The tests reconcile it to the prior projects and feed a conflicting quote date into the integration using a temporary copy. The app must stop before issuing a portfolio recommendation when those dates conflict. These checks were designed with AI assistance. The student's independent prediction, changed run, reviewer cold run, and Purdue GenAI Studio feature are pending.
+The first command prints the baseline. The tests reconcile it to the prior projects and feed a conflicting quote date into the integration using a temporary copy. The app must stop before issuing a portfolio recommendation when those dates conflict. These checks were designed with AI assistance. The independent run and the student's interpretation are recorded in the [changed case](outputs/changed-case.json) and [validation record](docs/validation-and-ai-use.md). A reviewer cold run is pending.
