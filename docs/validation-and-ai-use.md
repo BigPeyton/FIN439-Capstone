@@ -63,3 +63,19 @@ At `http://127.0.0.1:8513/`, the reviewer first read **Incremental fund loss** a
 | [Baseline](../outputs/baseline.json) | 1.00% | $98,437 | $98,437 |
 | [Changed case](../outputs/changed-case.json) | 0.50% | $49,219 | $49,219 |
 
+## Three risks that could change the recommendation
+
+Peyton supplied the following priorities and reconsideration tests. All positions in the table are hypothetical paper positions. Live RKLB allocation is 0%.
+
+| Risk | Evidence that would make me reconsider |
+| --- | --- |
+| **1. The position is too large for the downside.** The fund puts $50,000 into RKLB, and the scenario loses 98.44% of it. | I’d advance a smaller position to paper research if a saved rerun showed a loss below $7,500. At **0.07% of the fund**, the position would be $7,000 and the same scenario would lose about **$6,891**. |
+| **2. Shareholders could recover a different amount in a wind-down.** The model estimates just **$0.9682 per share** after closure costs and claims. | I’d reconsider the 0.50% position if credible asset-sale values, closure-cost estimates, and a verified breakdown of who gets paid first supported recovery of at least **$52.67 per share**. At the study’s $61.96 starting price, that would bring the modeled loss within $7,500. |
+| **3. The fund may have less room for losses than the app assumes.** The $75,000 budget equals a full quarterly scholarship payout, and the scenario holds every other asset flat. | I’d reconsider my $7,500 limit if the committee approved a single-company loss budget covering **$49,219** and a full-portfolio stress test showed the fund could still pay scholarships on schedule during a broader downturn. |
+
+**Follow-up checks.** After the independent test, Codex reran the model at Peyton’s proposed 0.07% weight and $7,500 loss limit, keeping the $100 million closure cost and the same issuer downside. The modeled loss was $6,890.61, leaving $609.39 of headroom. This meets Peyton’s condition for advancing the smaller position to paper research, subject to full portfolio risk review. [Saved 0.07% run](../outputs/smaller-position.json)
+
+For the $50,000 position, the maximum decline under Peyton’s limit is 15% ($7,500 ÷ $50,000). The required recovery is therefore $61.96 × 0.85 = $52.666 per share. At $52.66 the loss would be $7,504.84. At $52.67 it would be $7,496.77. This threshold specifies what new recovery evidence would have to support. [Saved 0.50% run](../outputs/changed-case.json)
+
+The 0.50% run lost $49,218.68. Its paper-research recommendation uses the app’s $75,000 budget. Under Peyton’s proposed $7,500 limit, that size remains deferred. Reconsidering the limit requires both committee approval and a portfolio-wide test of quarterly scholarship payments.
+
