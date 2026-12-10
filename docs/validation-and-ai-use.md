@@ -46,3 +46,20 @@ The question was whether the filings support recovering 40% of inventory carryin
 
 **Correction and decision use.** The model offered two possible denominators. The capstone applies 40% to the projected inventory carrying amount at exit, so the comparison must use the carrying amount of the same inventory covered by a sale or appraisal. Compare documented proceeds, allowing for selling costs once, with that carrying amount. A plan alone supplies no observed price. Until an independent appraisal, credible bid or comparable completed sale supports that ratio, 40% remains an analyst assumption in the downside scenario. The source check supplies no basis to upgrade the system for decision use. [Exit model](../issuer/src/downside_exit.py) · [Recovery assumptions](../issuer/data/downside_exit_assumptions.json)
 
+## Partner run using the README
+
+The reviewer received the project as a ZIP file by email and reported using the README without additional help. They ran the app on Windows with PowerShell and Python 3.13.15. For the launch command below, they set `$proj` to the project folder and `$logBase` to a temporary log path.
+
+```powershell
+$runner = Start-Process -FilePath (Get-Command python).Source -ArgumentList '-B -m streamlit run app.py --server.port 8513 --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false' -WorkingDirectory $proj -WindowStyle Hidden -PassThru -RedirectStandardError "$logBase.err" -RedirectStandardOutput "$logBase.out"
+```
+
+The reviewer reported a successful server launch at 11:15 p.m. and a verified result export at 11:17 p.m. The roughly two-minute interval included an interruption and retry. The reviewer reported no error. Elapsed time from a fresh README setup to the first visible result is unknown.
+
+At `http://127.0.0.1:8513/`, the reviewer first read **Incremental fund loss** at the default weight. They then changed only **Proposed RKLB weight** from 1.00% to 0.50% and pressed Enter. The closure cost stayed at $100 million and the research loss budget stayed at $75,000.
+
+| Run | Proposed RKLB weight | Loss the reviewer saw | Loss in the saved output, rounded |
+| --- | ---: | ---: | ---: |
+| [Baseline](../outputs/baseline.json) | 1.00% | $98,437 | $98,437 |
+| [Changed case](../outputs/changed-case.json) | 0.50% | $49,219 | $49,219 |
+
