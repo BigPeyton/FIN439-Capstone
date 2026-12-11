@@ -1,0 +1,13 @@
+FIN 439 Capstone 1 – Checking Rocket Lab's Inventory Assumption with AI
+
+[0:00] I used OpenAI Codex to connect my two finance projects and help draft and test the app. I used Purdue GenAI Studio to review filing evidence. The analysis and decision are mine. This is for education only and provides no investment advice. My question was how much Rocket Lab exposure this scholarship fund could reasonably study.
+
+[0:28] Project One gave me a value per Rocket Lab share under an orderly exit. Project Two gave me the scholarship portfolio. Codex helped connect them so that changing the proposed position changes the fund's dollar loss. That calculation raised a question the arithmetic couldn't settle. If Rocket Lab sold its inventory, what evidence supports the price we assumed it could get?
+
+[0:54] The exit model assumes 40 cents of cash proceeds for every dollar of inventory carrying value. The app gave Purdue two passages to interpret. The annual filing describes how the company measures inventory. The quarterly filing lists inventory balances. The prompt asks which passage bears on the 40% assumption and what evidence the committee should request. That's the part I used a language model for.
+
+[1:24] I used the manual Purdue Studio route. Codex sent the app's exact prompt and pasted the complete reply back into the app. Purdue answered "unestablished" and cited the annual filing. The app checks that the quote matches the cited excerpt word for word. It also rejects a verdict claiming these passages prove the recovery rate. This reply passed. A matching quote tells me where the answer came from. I still have to judge what that quote supports.
+
+[1:59] I agreed with the verdict. The weak spot was the follow-up question. It suggested that an internal liquidation plan might support the 40%. A plan tells me what management intends. I still need evidence of what a buyer would pay. The follow-up also offered two possible denominators. The model uses carrying value, so I would compare documented proceeds with the carrying amount of those same assets and count selling costs once.
+
+[2:31] The filing check changed what I'm willing to claim. 40% stays in the model as a scenario assumption. I'd want an independent appraisal, a credible bid, or a comparable sale before relying on it. I also chose a smaller paper position. At $7,000, the estimated loss is about $6,891, inside my proposed $7,500 limit. I'd research that size on paper and keep the live direct allocation at zero.

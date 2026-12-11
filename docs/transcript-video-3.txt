@@ -1,0 +1,13 @@
+FIN 439 Capstone 3 – Scholarship Fund Investment Committee Recommendation
+
+[0:00] I used OpenAI Codex to build and test the app and Purdue GenAI Studio to check filing evidence. The analysis and decision are mine. This is for education only and provides no investment advice. Committee members, I recommend paper research on $7,000 of Rocket Lab. Keep the live direct allocation at zero and defer approval of the system for live decisions.
+
+[0:30] This fund has $10 million and pays $75,000 in scholarships each quarter. I propose risking at most one-tenth of one payout on a single company. That's $7,500, and the committee would need to approve it. At seven hundredths of one percent of the fund, the modeled loss is $6,890.61. That leaves $609.39 of room.
+
+[1:04] What if we made the position half a percent? I'll leave my proposed loss limit in place. The fund would put $50,000 into Rocket Lab, and the same downside would cost $49,219. The app now says defer. In the saved half-percent run, the app advanced paper research because its budget was an entire quarterly payout. The loss is the same. The amount the committee is willing to risk changes the answer. I'll return to $7,000.
+
+[1:42] The 1% proposal loses $98,437, more than a quarterly payout. Both larger proposals are too large for my limit. The stress starts with the September 10, 2026 closing price of $61.96. It uses a discounted value under a hypothetical 2029 exit, with $100 million of closure costs and conversion of the modeled claims. On that basis, the model puts shareholder value at less than $1 per share at the valuation date.
+
+[2:26] I'd revisit the half-percent position if credible asset bids, closure costs, and the legal order of payments support at least $52.67 per share. That would bring its loss inside my limit. I'd also reconsider the limit if this committee approved a single-company budget covering $49,219 and a full-portfolio downturn test showed scholarships could still be paid on schedule. The current model holds the other assets flat.
+
+[3:00] I'm asking the committee to advance only the $7,000 case to paper research and defer the two larger proposals. If the smaller case rises above $7,500 of modeled loss, I'd defer that too. Before any live use, I want current inputs, confirmation that our mandate allows the holding, and a stress test that includes simultaneous losses, trading costs, and cash on each payout date. Today's decision keeps the live direct position at zero.

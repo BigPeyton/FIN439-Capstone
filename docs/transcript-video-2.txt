@@ -1,0 +1,17 @@
+FIN 439 Capstone 2 – From Rocket Lab's Share Price to Scholarship Fund Loss
+
+[0:00] I used OpenAI Codex to help integrate and test the code, and Purdue GenAI Studio to check filing evidence. The analysis and decision are mine. This is for education only and provides no investment advice. I'll follow one price from the issuer model into the portfolio and then change one input so you can see the result.
+
+[0:27] The issuer folder holds the original downside model and its assumptions. The fund folder holds the allocation engine and archived price data. The app reads the sidebar and calls compare_position here. From a copy of this repository, the README gives two commands. Install the requirements and run the Streamlit app. The outputs folder contains the saved runs we'll use to check what appears on screen.
+
+[0:57] The fund model selects 75% in SGOV and 25% in ACWI. To fund Rocket Lab, I take the proposed weight from ACWI. Project One supplies about $0.97 per share after closure costs and claims, assuming the convertible claims convert. The comparison price is $61.96 on the same September 10 valuation date. That gives a 98.44% decline. Multiply that by the dollars invested to get the fund loss.
+
+[1:34] Before the original changed case ran, I recorded a prediction and had it committed. I would halve the position from 1% to half a percent. Closure cost would stay at $100 million and the budget at $75,000. With half as much money exposed to the same price decline, I expected a loss of $49,219. I will replay that saved test now.
+
+[2:03] Here's the baseline. A 1% position is $100,000, and its modeled loss exceeds the app's budget. I'm changing only the weight. Now the loss reads $49,219. The app advances the position to paper research, subject to a full portfolio review. That matches my prediction to the nearest dollar. I would still defer this size under my own $7,500 limit.
+
+[2:39] The saved run keeps the extra decimals. $49,218.78 rounds to the number you just saw. [Correction at 2:43: The saved model output rounds to $49,218.68. Both values round to the displayed $49,219.] The budget in this file is $75,000. The zero live weight is also saved. A partner using the README on Windows with Python 3.13.15 reproduced both displayed losses.
+
+[3:05] A plausible price can still carry the wrong date. This test changes only the archived quote date to September 11 in a temporary copy. The valuation and source still say September 10. The integration must stop before it returns a portfolio recommendation. The test passes when that stop actually happens. The other test reconciles the original allocation and loss. Here are both results.
+
+[3:43] There's a second date worth noticing. The issuer value is dated September 10, and the fund snapshot ends September 30. This is a retrospective stress exercise. Every other holding stays flat. I can reproduce the incremental loss on this direct position, but I still can't tell the committee how much cash the entire fund would have on the next scholarship payment date.
